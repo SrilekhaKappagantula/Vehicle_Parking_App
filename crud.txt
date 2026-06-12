@@ -1,0 +1,35 @@
+#create database
+python
+>>> from app import *
+>>> db.create_all()
+
+
+#insert rows into users table
+>>> from app import *
+>>> db.create_all()
+>>> user1=Users(user_id=1,Email="shreya@gmail.com",Full_Name="Shreya_Gupta",Address="Hyderabad",PinCode=500077)
+>>> db.session.add(user1)
+>>> db.session.commit()
+
+#update
+user3=Users.query.filter_by(Email="karnsharma@gmail.com").first()
+>>> user3
+<Users 3>
+>>> user3.Email="karns@gmail.com"
+>>> db.session.commit()
+
+#delete
+>>> u1=Users.query.get(3)
+<python-input-13>:1: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+>>> db.session.delete(u1)
+>>> db.session.commit()
+
+#read data
+users=Users.query.all()
+>>> users
+[<Users 1>, <Users 2>]
+>>> users[0]
+<Users 1>
+>>> u1=users[0]
+>>> u1.Email
+'shreya@gmail.com'
